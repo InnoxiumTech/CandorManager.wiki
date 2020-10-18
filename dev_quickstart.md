@@ -17,11 +17,17 @@ repositories {
         name "Cybernize Bintray"
         url "https://dl.bintray.com/candor/cybernize"
     }
+
+    maven {
+
+        name "SwingExtensions Bintray"
+        url "https://dl.bintray.com/innoxium/SwingExtensions"
+    }
 }
 
 dependencies {
 
-    implementation 'uk.co.innoxium.candor:candor-api:0.2.1'
+    implementation 'uk.co.innoxium.candor:candor-api:0.2.8'
 
     implementation 'uk.co.innoxium.cybernize:cybernize:1.1.4'
 }
@@ -32,6 +38,18 @@ Lets walk through this code, first we need to specify where to get the candor ap
 We can then ask gradle to download them using the `implementation` notation in the `dependencies` section.
 
 There is currently no easy way to run Candor from an IDE, without a bit of set up, although you can safely build and test your module right within candor itself!
+
+# Running Candor
+Before we can run candor, we require a tweak to the run configs and require download a small library.  
+We should first download the jar-loader library (This is what actually loads your modules in to the mod manager)  
+from [here](https://github.com/CGJennings/jar-loader/releases/tag/1.0.0).  
+You should place this in folder called "libs" in the same directory as your build.gradle.
+
+From here we can create a run config.  
+Set the main class to `uk.co.innoxium.candor.CandorLauncher`.  
+and add the following to the JVM arguments: `-javaagent:<path to jar-loader.jar>`.  
+If you are using IDEA, you can use `"-javaagent:$ProjectFileDir$/libs/jar-loader.jar"`.  
+You should now be able to run candor from your IDE.
 
 Another piece we will need to add to the build.gradle is to modify the built jar file.
 ```groovy
