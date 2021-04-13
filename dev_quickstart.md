@@ -128,5 +128,10 @@ public class CandorModule extends AbstractModule {
     }
 }
 ```
-
 You should try to fill out all of these methods with at least something, otherwise it probably won't work :(
+
+# Adding Tools
+Say you want to add a tool to your module, it recommended to either package it inside your jar, or download from the internet.  
+Either way, when extracting/downloading the should be placed in the following location: `<path-to-candor>\tools\<game-name>\<tool-name>`  
+This is reduce conflicts and maintain a well organised file system. You should also set the working directory of the tool to the location it is stored in.  
+p.s. It is NOT the job of Candor to track these tools, it is solely the job of the Module. Candor will just provide the utilities for you to use.
